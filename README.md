@@ -1,5 +1,20 @@
-# Calculator lab project
-## How to run it
+# Batch Calculator (SCCM4910 DevOps)
+
+## Description
+A program that can batch process calculations from a CSV file. Program takes an input CSV file and reads the operation to perform, and then performs the calculation and outputs the result or error to an output CSV. Errors are caught and also logged to this file. There is also 
+
+## Acceptance Criteria
+- The program can perform addition, subtraction, division and multiplication. Whitespace is trimmed on the input lines.
+- The program should be able to handle positive and negative numbers, decimals. It should also handle zero division appropriately. 
+- The result will always return 3 values. The first value will be the status: "OK" or "ERROR". The second will return either the result or it will return nothing in the event of an error / will return "". Finally, the third value will return the error code. On a successful operation it will return nothing / "". 
+- Handles the errors in the specified order: UNKNOWN_OPERATION, INVALID_NUMBER then DIVISION_BY_ZERO. Bad inputs must return the error result without causing a crash.
+- The program keeps the original arithmetic functions and calculator working. Files imported must not start keyboard prompts.
+
+## Acknowledgements
+- Reused lab work: The four arithmetic functions and terminal calculator file (calculator.py) and existing unit tests, check.sh and workflow templates are carried over from previous lab repositories.
+- batch_runner.py and batch_calculator.py, sample CSV files in 'data/', and 'EVIDENCE.md' have been provided from Moodle.
+
+# How to run it
 Must have python 3
 Run: ./run.sh
 
