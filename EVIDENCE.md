@@ -18,8 +18,8 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: f63750030b91a7975f373eaeffd88195777797cd
 - Reused lab files, tests and examples: calculator.py, test_calculator.py, ci.yml. Also used supplied files: batch_runner.py, batch_calculator.py, data, and evidence.md.
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
-- Self-review: [what you checked in the diff and the outcome]
+- Feature branch and PR: coursework | https://github.com/loganC07-dev/calculator/pull/5 | saved in evidence/pull_request.pdf
+- Self-review: I checked the diff and realised that I accidentally pushed RHistory and DS_Store, so I removed those from git add. I removed a duplicate ci.yml in the root directory. I verfified all test-cases pass in test_batch_calculator.py
 
 ## 2. Test failure, diagnosis and fix
 
@@ -58,10 +58,9 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Native normal/mixed runs: 
 python3 batch_runner.py data/normal.csv - Normal csv finished with 0 errors.
 python3 batch_runner.py data/mixed.csv evidence/mixed-results.csv - Mixed csv processed 8 records, failed 4 and succeeded 4. Outputs saved to evidence/mixed-results.csv and evidence/mixed-run.txt
-4 tests passed as they did not return an error result. Row 2 failed because it attempted to divide a number by 0. A failed row does not crash the program / abort, it simply keeps running which is what is expected.
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
+- Mixed-run interpretation:4 tests passed as they did not return an error result. Row 2 failed because it attempted to divide a number by 0. A failed row does not crash the program / abort, it simply keeps running which is what is expected.
 - Python version and Docker environment: [what you used]
 
 ## 5. Container checks in CI during development
