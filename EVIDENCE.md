@@ -1,0 +1,82 @@
+# Coursework evidence
+
+Use these headings to organise your own results and explanations. Replace
+bracketed prompts and remove unused prompts. Supplied headings are permitted
+reuse; the evidence and explanation must be your own. Refer to short saved
+logs rather than pasting entire CI logs.
+
+Staff will not open your private GitHub repository. Save PR pages and CI
+runs as PDFs or screenshots, with short log excerpts, in `evidence/` and
+give their paths below alongside the URLs.
+
+Complete and commit this file with your other documentation before the final
+release checks. Record the final release hash, CI run and fresh-checkout outcome
+in the separately submitted `SUBMISSION.txt`, outside the repository, and
+submit the final CI run as a separate PDF or screenshot.
+
+## 1. Starting point and Git review
+
+- Starting commit: f63750030b91a7975f373eaeffd88195777797cd
+- Reused lab files, tests and examples: calculator.py, test_calculator.py, ci.yml. Also used supplied files: batch_runner.py, batch_calculator.py, data, and evidence.md.
+- Feature branch and PR: coursework | https://github.com/loganC07-dev/calculator/pull/5 | saved in evidence/pull_request.pdf
+- Self-review: I checked the diff and realised that I accidentally pushed RHistory and DS_Store, so I removed those from git add. I removed a duplicate ci.yml in the root directory. I verfified all test-cases pass in test_batch_calculator.py
+
+## 2. Test failure, diagnosis and fix
+
+Plan this before fixing the chosen missing requirement or defect. An initially
+missing feature is acceptable; retain the test in the final suite.
+
+- Requirement and retained test: R1 and R5. In test_batch_calculator.py I ran the test_process_calculation_add function / test.
+- Expected result and actual failure: I expect the test to fail as I have not yet coded the batch_calculator.py for any operations. It should hopefully return an error. The test [process_calculation("add", "10", "20")] indeed returned a NotImplementedError: Complete process_calculation for the coursework.
+- Before/fix commits: Before: ca51cdb6d73d77a3e04fde92bf0918071918bbe6 After: bfbabe6bdae71fd3b66782d7d184f130599cd9e9
+- Failing/passing local runs: python3 -m pytest -v. The fail / before fix was saved in evidence/local-before.txt. The passed result after fix was saved in evidence/local-after.txt.
+- Failing/passing CI runs: 
+Failed CI run: https://github.com/loganC07-dev/calculator/actions/runs/49069391512 | ca51cdb6d73d77a3e04fde92bf0918071918bbe6 | Saved in evidence/ci-before.pdf and evidence/local-before.txt
+Passed CI run: https://github.com/loganC07-dev/calculator/actions/runs/49071514338 | bfbabe6bdae71fd3b66782d7d184f130599cd9e9 | Saved in evidence/ci-after-summary.pdf, evidence/ci-after.pdf and evidence/local-after.txt
+- CI diagnosis: 
+Event: pushing to the courswork branch
+Runner: ubuntu-26.04 (https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15)
+Job: tests
+Failed step: run the tests
+Useful log message: FAILED test_batch_calculator.py::test_process_calculation_add - NotImplemente.. (in local-before.txt)
+Cause and implementation fix: process_calculation raised the NotImplementedError because I had not yet implemented the function body code yet. I fixed it by implementing the function body.
+
+
+## 3. Repeatable checks and local hook
+
+- Common check script: [path and invocation used locally and in CI]
+- Prerequisites and hook installation: [commands or README reference]
+- Blocked commit attempt: [short transcript, base commit and working-tree state]
+- Permitted commit after the fix: [short transcript and resulting hash]
+- Hook limitations and independent CI checks: [your explanation]
+
+The hook may use the same failure case as section 2 or another case. A blocked
+commit attempt has no new commit hash; identify its base commit and changes.
+
+## 4. Native and container batch runs
+
+- Native normal/mixed runs: 
+python3 batch_runner.py data/normal.csv - Normal csv finished with 0 errors.
+python3 batch_runner.py data/mixed.csv evidence/mixed-results.csv - Mixed csv processed 8 records, failed 4 and succeeded 4. Outputs saved to evidence/mixed-results.csv and evidence/mixed-run.txt
+- Container build/run commands and image tag: [README reference or commands]
+- Input/output transfer: [how files enter and leave the container]
+- Mixed-run interpretation:4 tests passed as they did not return an error result. Row 2 failed because it attempted to divide a number by 0. A failed row does not crash the program / abort, it simply keeps running which is what is expected.
+- Python version and Docker environment: [what you used]
+
+## 5. Container checks in CI during development
+
+- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
+- Test gate, image build and smoke-test outcomes: [steps and results]
+- Smoke fixture and expected-output check: [paths and what is asserted]
+- Failure handling: [why failed tests stop the build and wrong output fails CI]
+
+## 6. Reproduction notes
+
+- Checkout tested during development: [commit]
+- Documented setup and commands tried: [README reference]
+- Outcome and any limitations: [your results]
+
+The final fresh checkout must test the declared release commit. Record its
+outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
+and the final commit is tagged. Do not create another commit just to insert
+that commit's own hash or CI-run URL into this file.
