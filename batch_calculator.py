@@ -28,7 +28,7 @@ def process_calculation(operation, a_text, b_text):
     b_textTrimmed = b_text.strip()
 
     if operationTrimmed not in allowedOperations:
-        return ("ERROR", "", "UNKOWN_OPERATION")
+        return ("ERROR", "", "UNKNOWN_OPERATION")
 
     try:
         a_textTrimmed = float(a_textTrimmed)

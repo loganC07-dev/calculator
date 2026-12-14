@@ -17,7 +17,7 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: f63750030b91a7975f373eaeffd88195777797cd
-- Reused lab files, tests and examples: [identify and acknowledge]
+- Reused lab files, tests and examples: calculator.py, test_calculator.py, ci.yml. Also used supplied files: batch_runner.py, batch_calculator.py, data, and evidence.md.
 - Feature branch and PR: [name, URL and saved PR file in evidence/]
 - Self-review: [what you checked in the diff and the outcome]
 
@@ -26,13 +26,21 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: R1 and R5. In test_batch_calculator.py I ran the test_process_calculation_add function / test.
+- Expected result and actual failure: I expect the test to fail as I have not yet coded the batch_calculator.py for any operations. It should hopefully return an error. The test [process_calculation("add", "10", "20")] indeed returned a NotImplementedError: Complete process_calculation for the coursework.
+- Before/fix commits: Before: ca51cdb6d73d77a3e04fde92bf0918071918bbe6 After: bfbabe6bdae71fd3b66782d7d184f130599cd9e9
+- Failing/passing local runs: python3 -m pytest -v. The fail / before fix was saved in evidence/local-before.txt. The passed result after fix was saved in evidence/local-after.txt.
+- Failing/passing CI runs: 
+Failed CI run: https://github.com/loganC07-dev/calculator/actions/runs/49069391512 | ca51cdb6d73d77a3e04fde92bf0918071918bbe6 | Saved in evidence/ci-before.pdf and evidence/local-before.txt
+Passed CI run: https://github.com/loganC07-dev/calculator/actions/runs/49071514338 | bfbabe6bdae71fd3b66782d7d184f130599cd9e9 | Saved in evidence/ci-after-summary.pdf, evidence/ci-after.pdf and evidence/local-after.txt
+- CI diagnosis: 
+Event: pushing to the courswork branch
+Runner: ubuntu-26.04 (https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15)
+Job: tests
+Failed step: run the tests
+Useful log message: FAILED test_batch_calculator.py::test_process_calculation_add - NotImplemente.. (in local-before.txt)
+Cause and implementation fix: process_calculation raised the NotImplementedError because I had not yet implemented the function body code yet. I fixed it by implementing the function body.
+
 
 ## 3. Repeatable checks and local hook
 
