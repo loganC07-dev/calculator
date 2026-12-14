@@ -5,3 +5,5 @@ keep-demo.log
 .venv/
 .pytest_cache/
 token.txt
+.DS_Store
+.Rhistory
