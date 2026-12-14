@@ -1,7 +1,7 @@
 # Batch Calculator (SCCM4910 DevOps)
 
 ## Description
-A program that can batch process calculations from a CSV file. Program takes an input CSV file and reads the operation to perform, and then performs the calculation and outputs the result or error to an output CSV. Errors are caught and also logged to this file. There is also 
+A program that can batch process calculations from a CSV file. Program takes an input CSV file and reads the operation to perform, and then performs the calculation and outputs the result or error to an output CSV. Errors are caught and also logged to this file.
 
 ## Acceptance Criteria
 - The program can perform addition, subtraction, division and multiplication. Whitespace is trimmed on the input lines.
@@ -19,8 +19,14 @@ Must have python 3
 Run: ./run.sh
 
 ## How to test it
-Activate virtual environment using
+Activate virtual environment using 
 source /opt/python-venv/sccm-4910/bin/activate
-python3 -m pytest --version
 Run: ./check.sh
-5 tests will be performed. run echo $? and ensure output  is 0
+
+This will run all the unit tests
+
+## How to enable the pre-commit hook
+Give the scripts executable permission and then copy the hook into .git/hooks. This can be done by running the following commands:
+chmod +x check.sh hooks/pre-commit
+cp hooks/pre-commit .git/hooks/pre-commit
+

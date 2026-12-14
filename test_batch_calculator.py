@@ -8,7 +8,7 @@ def test_process_calculation_add():
 
 def test_process_calculation_subtract():
     assert process_calculation("subtract", "10", "20") == ("OK", -10, "") # Normal
-    assert process_calculation(" subtract ", " 10 ", " 30 ") == ("OK", -20, "") # Whitespace
+    assert process_calculation("  subtract  ", " 10 ", " 30 ") == ("OK", -20, "") # Whitespace
     assert process_calculation("subtract", "-10", "-25") == ("OK", 15, "") # Negatives
     assert process_calculation("subtract", "10.5", "0.5") == ("OK", 10, "") # Floats 
 
