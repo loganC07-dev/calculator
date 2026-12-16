@@ -44,11 +44,16 @@ Cause and implementation fix: process_calculation raised the NotImplementedError
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: Path is check.sh and it is invoked using './check.sh' in the repository root.
+- Prerequisites and hook installation: Documented in readme.md under section #how to test and #how to enable pre-commit hook.
+- Blocked commit attempt: 
+Blocked Base Commit: 4e7692554fedf0462b017b02d048c7c1e3a34426
+Blocked commit log: evidence/hook-blocked.txt - Committing the staged files was blocked as check.sh failed.
+- Permitted commit after the fix: 
+Permitted Commit: e0fd16a4974dd7c18f7299a9ea4a55c2728e20e1
+Permitted commit log: evidence/hook-allowed.txt - The ./check.sh ran all pytests without error, so the commit ran succesfully and wasnt blocked by the pre-commit hook.
+- Hook limitations and independent CI checks: The hook is useful locally as it can help catch failing tests locally without it ever being uploaded to github. However, this hook alone is slightly limited as it is not shared when using git clone and needs manual setup. Furthermore, you can technically bypass this hook by using --no-verify tag. This means that the github actions (through the ci workflow) must alwasy run check.sh in a clean environment to catch failed tests before merging.
+
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
