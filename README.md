@@ -30,3 +30,10 @@ Give the scripts executable permission and then copy the hook into .git/hooks. T
 chmod +x check.sh hooks/pre-commit
 cp hooks/pre-commit .git/hooks/pre-commit
 
+## Running with Docker / Podman
+
+Build command: docker build -t batch-calculator:v1 .
+Next, make the temporary directory to store your outputs. This is done by running command: mkdir -p out
+To run with normal input: docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/out:/app/out" batch-calculator:v1 python batch_runner.py /app/data/normal.csv /app/out/normal-results.csv
+To run with mixed input: docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/out:/app/out" batch-calculator:v1 python batch_runner.py /app/data/mixed.csv /app/out/mixed-results.csv
+

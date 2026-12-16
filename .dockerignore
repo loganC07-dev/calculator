@@ -1,0 +1,15 @@
+.git
+.gitignore
+.github
+venv
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+token.txt
+evidence
+out
+*.log
+.DS_Store
+.Rhistory
+token.txt
