@@ -1,0 +1,52 @@
+=== Calculator quality gate ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/chapma36/h-drive/calculator
+collecting ... collected 14 items
+
+test_batch_calculator.py::test_process_calculation_add FAILED            [  7%]
+test_batch_calculator.py::test_process_calculation_subtract PASSED       [ 14%]
+test_batch_calculator.py::test_process_calculation_multiply PASSED       [ 21%]
+test_batch_calculator.py::test_process_calculation_divide PASSED         [ 28%]
+test_batch_calculator.py::test_unkown_operations PASSED                  [ 35%]
+test_batch_calculator.py::test_process_divide_zero PASSED                [ 42%]
+test_batch_calculator.py::test_invalid_number PASSED                     [ 50%]
+test_batch_calculator.py::test_error_order PASSED                        [ 57%]
+test_calculator.py::test_circleArea PASSED                               [ 64%]
+test_calculator.py::test_add FAILED                                      [ 71%]
+test_calculator.py::test_divide PASSED                                   [ 78%]
+test_calculator.py::test_subtract PASSED                                 [ 85%]
+test_calculator.py::test_multiply PASSED                                 [ 92%]
+test_calculator.py::test_divide_uneven PASSED                            [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_process_calculation_add _________________________
+
+    def test_process_calculation_add():
+>       assert process_calculation("add", "10", "20") == ("OK", 30, "") # Normal
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ('OK', -10.0, '') == ('OK', 30, '')
+E         
+E         At index 1 diff: -10.0 != 30
+E         
+E         Full diff:
+E           (
+E               'OK',
+E         -     30,...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+test_batch_calculator.py:4: AssertionError
+___________________________________ test_add ___________________________________
+
+    def test_add():
+>       assert add(2,3) == 5
+E       assert -1 == 5
+E        +  where -1 = add(2, 3)
+
+test_calculator.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_process_calculation_add - AssertionErro...
+FAILED test_calculator.py::test_add - assert -1 == 5
+========================= 2 failed, 12 passed in 0.06s =========================
