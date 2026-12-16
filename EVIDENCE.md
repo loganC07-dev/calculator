@@ -45,7 +45,7 @@ Cause and implementation fix: process_calculation raised the NotImplementedError
 ## 3. Repeatable checks and local hook
 
 - Common check script: Path is check.sh and it is invoked using './check.sh' in the repository root.
-- Prerequisites and hook installation: Documented in readme.md under section #how to test and #how to enable pre-commit hook.
+- Prerequisites and hook installation: Documented in README.md under section #how to test and #how to enable pre-commit hook.
 - Blocked commit attempt: 
 Blocked Base Commit: 4e7692554fedf0462b017b02d048c7c1e3a34426
 Blocked commit log: evidence/hook-blocked.txt - Committing the staged files was blocked as check.sh failed.
@@ -63,10 +63,17 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Native normal/mixed runs: 
 python3 batch_runner.py data/normal.csv - Normal csv finished with 0 errors.
 python3 batch_runner.py data/mixed.csv evidence/mixed-results.csv - Mixed csv processed 8 records, failed 4 and succeeded 4. Outputs saved to evidence/mixed-results.csv and evidence/mixed-run.txt
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
+- Container build/run commands and image tag: Image tag I used was 'batch-calculator:v1'. This has been documented in the README.md section 'Running with Docker / Podman'
+Build: 'docker build -t batch-calculator:v1 .'
+To run with the normal input, use commands: 'docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/out:/app/out" batch-calculator:v1 python batch_runner.py /app/data/normal.csv /app/out/normal-results.csv'
+To run with the mixed input, use commands: 'docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/out:/app/out" batch-calculator:v1 python batch_runner.py /app/data/mixed.csv /app/out/mixed-results.csv' - I have saved my runs to evidence/docker-mixed-results.csv and evidence/docker-mixed-run.txt
+
+- Input/output transfer: Containers are isolated and can't see files on your computer. This is solved by using bind mounts (-v flags) which links folders from your computer directly to the folders in container. 
+-v "$(pwd)/data:/app/data" maps my local data/ folder into the container as /app/data.
+-v "$(pwd)/out:/app/out" maps my local out/ folder to /app/out which allows the container to save files directly to my local PC. In this case, batch_runner.py writes to /app/out/mixed-results.csv which then saves directly to out/mixed-results.csv in my local computer
+This is important to understand as once the container exits, the files are not wiped with the --rm command.
 - Mixed-run interpretation:4 tests passed as they did not return an error result. Row 2 failed because it attempted to divide a number by 0. A failed row does not crash the program / abort, it simply keeps running which is what is expected.
-- Python version and Docker environment: [what you used]
+- Python version and Docker environment: Python 3.12.3 and podman version 4.9.3
 
 ## 5. Container checks in CI during development
 
