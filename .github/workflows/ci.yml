@@ -21,3 +21,10 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
         run: ./check.sh
+      - name: Build container image
+        run: podman build -t calculator:ci .
+      - name: Run container smoke test
+        run: |
+          mkdir -p out
+          podman run --rm -v "$PWD/smoke:/app/smoke" -v "$PWD/out:/app/out" calculator:ci python batch_runner.py /app/smoke/input.csv /app/out/smoke-results.csv
+          diff -u smoke/expected.csv out/smoke-results.csv
