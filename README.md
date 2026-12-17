@@ -13,9 +13,10 @@ A program that can batch process calculations from a CSV file. Program takes an 
 ## Acknowledgements
 - Reused lab work: The four arithmetic functions and terminal calculator file (calculator.py) and existing unit tests, check.sh and workflow templates are carried over from previous lab repositories.
 - batch_runner.py and batch_calculator.py, sample CSV files in 'data/', and 'EVIDENCE.md' have been provided from Moodle.
+Permitted AI use: I used AI within the bounds permitted in the assignment. It was used during the configuration of the smoke tests. I wrote the code myself, but got the AI tool Gemini to explain what exactly was expected of the smoke test. I can confirm the advice given by Gemini was correct, and the code I wrote myself functioned as expected locally. Github actions was also passed by my smoke test.
 
-# How to run it
-Must have python 3
+## How to run it
+Must have python 3.12.3
 Run: ./run.sh
 
 ## How to test it
@@ -31,9 +32,22 @@ chmod +x check.sh hooks/pre-commit
 cp hooks/pre-commit .git/hooks/pre-commit
 
 ## Running with Docker / Podman
+Environment: Podman 4.9.3
+Uses python:3.11-slim base image.
 
-Build command: docker build -t batch-calculator:v1 .
+Build command: podman build -t batch-calculator:v1 .
 Next, make the temporary directory to store your outputs. This is done by running command: mkdir -p out
-To run with normal input: docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/out:/app/out" batch-calculator:v1 python batch_runner.py /app/data/normal.csv /app/out/normal-results.csv
-To run with mixed input: docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/out:/app/out" batch-calculator:v1 python batch_runner.py /app/data/mixed.csv /app/out/mixed-results.csv
+To run with normal input: podman run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/out:/app/out" batch-calculator:v1 python batch_runner.py /app/data/normal.csv /app/out/normal-results.csv
+To run with mixed input: podman run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/out:/app/out" batch-calculator:v1 python batch_runner.py /app/data/mixed.csv /app/out/mixed-results.csv
 
+To run container smoke test:
+podman build -t calculator:ci .
+mkdir -p out
+podman run --rm -v "$(pwd)/smoke:/app/smoke" -v "$(pwd)/out:/app/out" calculator:ci python batch_runner.py /app/smoke/input.csv /app/out/smoke-results.csv
+diff -u smoke/expected.csv out/smoke-results.csv
+
+## Release Notes (cw-v1.0)
+- Added 'process_calculation' in 'batch_calculator.py'. This handles the CSV batch operations and handles errors as expected.
+- Added unit tests in 'test_batch_calculator.py'.
+- Reconfigured check.sh and created a pre-commit hook in hooks/pre-commit. This allows for automated local testing. The hook runs before local git commit.
+- Configured 'Dockerfile' (from existing lab) and updated '.dockerignore' (Also from existing lab.). Updated existing Github actions workflow with a container smoke test.

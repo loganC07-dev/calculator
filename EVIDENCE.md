@@ -103,9 +103,9 @@ Why wrong output fails CI: In the smoke-test, if the output differs from smoke/e
 No private tokens are included in this local CI build. However, if any project I made were to access private tokens or other sensitive information, you can store access tokens 'Repository Secrets' in Github. This can then be accessed via ${{ secrets.* }} during runtime.
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 87c8561bab90dc84da05bd5fcb928103ada50da2
+- Documented setup and commands tried: I followed all the README.md sections. Specifically: 'How to run it', 'How to test it', 'How to enable pre-commit hook' and 'Running with Docker/Podman' from a git clone.
+- Outcome and any limitations: All commands ran without error. All batches generated the expected CSVs and the pre commit hook installed as expected and ran as expected. Podman images build and smoke tests passed with no difference between expected.csv. Limitations: requires python 3.12.3, pytest, the virtual envrionment and Podman 4.9.3.
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
